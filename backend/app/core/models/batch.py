@@ -10,6 +10,10 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
 
+from .feedback import Feedback
+from .user import User
+
+
 
 class Batch(Base):
     """Represents a CSV upload batch (Lote_Analisis) for sentiment analysis."""
