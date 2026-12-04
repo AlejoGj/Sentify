@@ -74,7 +74,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - `getBatchTriage(batchId, page, pageSize): Promise<PaginatedResponse<FeedbackItem>>`
     - _Requirements: 3.1, 3.2, 4.4, 5.1, 6.1, 7.1, 8.1, 9.1, 10.2_
 
-- [ ] 5. AuthContext, useAuth y ProtectedRoute
+- [x] 5. AuthContext, useAuth y ProtectedRoute
   - [x] 5.1 Crear `src/context/AuthContext.tsx`
     - Implementar `AuthReducer` con acciones `LOGIN` y `LOGOUT`
     - `login(token, expiresAt, companyName)` escribe en `localStorage` y despacha `LOGIN`
@@ -88,19 +88,19 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Lanzar error si se usa fuera del provider
     - _Requirements: 1.2_
 
-  - [ ] 5.3 Crear `src/routes/ProtectedRoute.tsx`
+  - [x] 5.3 Crear `src/routes/ProtectedRoute.tsx`
     - Usar `useAuth().isAuthenticated()` para decidir si renderiza `<Outlet />` o redirige a `/login`
     - Si el token existe pero está expirado, llamar a `logout()` antes de redirigir
     - _Requirements: 1.5, 1.6_
 
-  - [ ]* 5.4 Escribir tests unitarios para AuthContext y ProtectedRoute
+  - [x]* 5.4 Escribir tests unitarios para AuthContext y ProtectedRoute
     - Sin token: `ProtectedRoute` redirige a `/login`
     - Token expirado: `ProtectedRoute` llama a `logout()` y redirige a `/login`
     - Token válido: `ProtectedRoute` renderiza el outlet
     - `login()` persiste en localStorage; `logout()` limpia localStorage
     - _Requirements: 1.5, 1.6_
 
-- [ ] 6. Configuración del router principal (`App.tsx`)
+- [x] 6. Configuración del router principal (`App.tsx`)
   - Crear `src/App.tsx` con `<BrowserRouter>` y `<AuthProvider>` como wrappers raíz
   - Definir rutas: `/login` para `LoginForm`, `/register` para `RegisterForm`, `/` para redirect condicional, rutas protegidas con `ProtectedRoute` para `/dashboard` y `/upload`, `*` para página 404
   - Crear componente `NotFound.tsx` con mensaje "Página no encontrada" y enlace a `/dashboard`
