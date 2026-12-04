@@ -1,10 +1,14 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { act, useContext } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
 import {
+  AuthContext,
+  AuthProvider,
   authReducer,
   getInitialAuthState,
   type AuthAction,
 } from './AuthContext'
-import { isTokenExpired } from '@/utils/validators'
+import type { AuthContextValue } from '@/types'
 
 function createFakeJwt(exp: number): string {
   const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
@@ -14,11 +18,27 @@ function createFakeJwt(exp: number): string {
 }
 
 describe('AuthContext & AuthReducer (Unit Tests)', () => {
+  let container: HTMLDivElement | null = null
+  let root: Root | null = null
+
   beforeEach(() => {
     localStorage.clear()
+    container = document.createElement('div')
+    document.body.appendChild(container)
+    root = createRoot(container)
   })
 
   afterEach(() => {
+    if (root) {
+      act(() => {
+        root?.unmount()
+      })
+    }
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container)
+    }
+    container = null
+    root = null
     localStorage.clear()
   })
 
@@ -102,46 +122,86 @@ describe('AuthContext & AuthReducer (Unit Tests)', () => {
       expect(state.companyName).toBeNull()
       expect(state.expiresAt).toBeNull()
 
-      // Debe haber limpiado localStorage
       expect(localStorage.getItem('token')).toBeNull()
       expect(localStorage.getItem('company_name')).toBeNull()
       expect(localStorage.getItem('expires_at')).toBeNull()
     })
   })
 
-  describe('Lógica de sesión e isAuthenticated', () => {
-    it('verifica correctamente si un token no ha expirado', () => {
-      const futureExp = Math.floor(Date.now() / 1000) + 3600
-      const validToken = createFakeJwt(futureExp)
-      expect(isTokenExpired(validToken)).toBe(false)
+  describe('AuthProvider', () => {
+    it('login() persiste en localStorage y actualiza el estado; logout() limpia localStorage', () => {
+      let authRef: AuthContextValue | undefined
 
-      const pastExp = Math.floor(Date.now() / 1000) - 3600
-      const expiredToken = createFakeJwt(pastExp)
-      expect(isTokenExpired(expiredToken)).toBe(true)
+      function Consumer() {
+        authRef = useContext(AuthContext)
+        return null
+      }
+
+      act(() => {
+        root?.render(
+          <AuthProvider>
+            <Consumer />
+          </AuthProvider>
+        )
+      })
+
+      expect(authRef).toBeDefined()
+      expect(authRef!.isAuthenticated()).toBe(false)
+
+      const futureExp = Math.floor(Date.now() / 1000) + 7200
+      const token = createFakeJwt(futureExp)
+      const expiresAtIso = new Date(futureExp * 1000).toISOString()
+
+      act(() => {
+        authRef!.login(token, expiresAtIso, 'Nova Tech')
+      })
+
+      expect(authRef!.token).toBe(token)
+      expect(authRef!.companyName).toBe('Nova Tech')
+      expect(authRef!.isAuthenticated()).toBe(true)
+      expect(localStorage.getItem('token')).toBe(token)
+      expect(localStorage.getItem('company_name')).toBe('Nova Tech')
+      expect(localStorage.getItem('expires_at')).toBe(expiresAtIso)
+
+      act(() => {
+        authRef!.logout()
+      })
+
+      expect(authRef!.token).toBeNull()
+      expect(authRef!.companyName).toBeNull()
+      expect(authRef!.expiresAt).toBeNull()
+      expect(authRef!.isAuthenticated()).toBe(false)
+      expect(localStorage.getItem('token')).toBeNull()
+      expect(localStorage.getItem('company_name')).toBeNull()
+      expect(localStorage.getItem('expires_at')).toBeNull()
     })
 
-    it('simula persistencia de login() y purga de logout() en localStorage', () => {
-      // Simulación de login
-      const token = 'sample-jwt'
-      const expiresAt = '2026-12-31T23:59:59Z'
-      const companyName = 'Mi Empresa'
+    it('isAuthenticated() retorna false cuando el token está expirado', () => {
+      let authRef: AuthContextValue | undefined
+      const pastExp = Math.floor(Date.now() / 1000) - 60
+      const expiredToken = createFakeJwt(pastExp)
 
-      localStorage.setItem('token', token)
-      localStorage.setItem('expires_at', expiresAt)
-      localStorage.setItem('company_name', companyName)
+      function Consumer() {
+        authRef = useContext(AuthContext)
+        return null
+      }
 
-      expect(localStorage.getItem('token')).toBe(token)
-      expect(localStorage.getItem('expires_at')).toBe(expiresAt)
-      expect(localStorage.getItem('company_name')).toBe(companyName)
+      act(() => {
+        root?.render(
+          <AuthProvider
+            initialState={{
+              token: expiredToken,
+              companyName: 'Expirada S.A.',
+              expiresAt: new Date(pastExp * 1000),
+            }}
+          >
+            <Consumer />
+          </AuthProvider>
+        )
+      })
 
-      // Simulación de logout
-      localStorage.removeItem('token')
-      localStorage.removeItem('expires_at')
-      localStorage.removeItem('company_name')
-
-      expect(localStorage.getItem('token')).toBeNull()
-      expect(localStorage.getItem('expires_at')).toBeNull()
-      expect(localStorage.getItem('company_name')).toBeNull()
+      expect(authRef).toBeDefined()
+      expect(authRef!.isAuthenticated()).toBe(false)
     })
   })
 })
