@@ -100,7 +100,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - `login()` persiste en localStorage; `logout()` limpia localStorage
     - _Requirements: 1.5, 1.6_
 
-- [ ] 6. Configuración del router principal (`App.tsx`)
+- [x] 6. Configuración del router principal (`App.tsx`)
   - Crear `src/App.tsx` con `<BrowserRouter>` y `<AuthProvider>` como wrappers raíz
   - Definir rutas: `/login` para `LoginForm`, `/register` para `RegisterForm`, `/` para redirect condicional, rutas protegidas con `ProtectedRoute` para `/dashboard` y `/upload`, `*` para página 404
   - Crear componente `NotFound.tsx` con mensaje "Página no encontrada" y enlace a `/dashboard`
