@@ -4,6 +4,8 @@ import { AuthProvider } from '@/context/AuthContext'
 import { useAuth } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 import { NotFound } from '@/components/NotFound'
+import { LoginForm } from '@/components/Auth/LoginForm'
+import { RegisterForm } from '@/components/Auth/RegisterForm'
 import './App.css'
 
 /**
@@ -16,9 +18,7 @@ const RootRedirect: React.FC = () => {
   return <Navigate to={isAuthenticated() ? '/dashboard' : '/login'} replace />
 }
 
-// Placeholders temporales que serán reemplazados en las tareas 7, 11 y 19
-const LoginPlaceholder: React.FC = () => <main>Iniciar sesión</main>
-const RegisterPlaceholder: React.FC = () => <main>Crear cuenta</main>
+// Placeholders temporales que serán reemplazados en las tareas 11 y 19
 const DashboardPlaceholder: React.FC = () => <main>Dashboard</main>
 const UploadPlaceholder: React.FC = () => <main>Cargar archivo CSV</main>
 
@@ -30,8 +30,8 @@ export const AppRoutes: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
-      <Route path="/login" element={<LoginPlaceholder />} />
-      <Route path="/register" element={<RegisterPlaceholder />} />
+      <Route path="/login" element={<LoginForm />} />
+      <Route path="/register" element={<RegisterForm />} />
 
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<DashboardPlaceholder />} />

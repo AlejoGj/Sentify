@@ -10,33 +10,19 @@ export const NotFound: React.FC = () => {
     <main
       role="main"
       aria-labelledby="not-found-title"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '60vh',
-        padding: '2rem',
-        textAlign: 'center',
-      }}
+      className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center"
     >
-      <h1 id="not-found-title" style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>
+      <h1
+        id="not-found-title"
+        className="mb-2 text-5xl font-bold tracking-tight text-slate-900"
+      >
         404
       </h1>
-      <p style={{ fontSize: '1.25rem', marginBottom: '1.5rem' }}>
-        Página no encontrada
-      </p>
+      <p className="mb-6 text-lg text-slate-600">Página no encontrada</p>
       <Link
         to="/dashboard"
         aria-label="Volver al Dashboard"
-        style={{
-          padding: '0.625rem 1.25rem',
-          borderRadius: '6px',
-          backgroundColor: '#1d4ed8',
-          color: '#ffffff',
-          textDecoration: 'none',
-          fontWeight: 500,
-        }}
+        className="inline-flex items-center rounded-md bg-blue-700 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
       >
         Volver al Dashboard
       </Link>

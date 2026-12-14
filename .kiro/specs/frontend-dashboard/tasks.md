@@ -106,8 +106,8 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
   - Crear componente `NotFound.tsx` con mensaje "Página no encontrada" y enlace a `/dashboard`
   - _Requirements: 11.1, 11.3, 11.4_
 
-- [ ] 7. Formularios de autenticación
-  - [ ] 7.1 Crear `src/components/Auth/LoginForm.tsx`
+- [x] 7. Formularios de autenticación
+  - [x] 7.1 Crear `src/components/Auth/LoginForm.tsx`
     - Campos: `email` (type="email") y `password` (type="password") con etiquetas ARIA
     - Validación cliente con `validateLoginForm` antes de enviar; mostrar errores inline
     - Llamar a `loginUser()` de `api.ts`; en éxito, llamar a `auth.login()` y navegar a `/dashboard`
@@ -115,7 +115,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Mostrar spinner mientras la solicitud está en curso
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 2.5, 13.3_
 
-  - [ ]* 7.2 Escribir tests unitarios para LoginForm
+  - [x]* 7.2 Escribir tests unitarios para LoginForm
     - Login exitoso: guarda token, redirige a `/dashboard`, muestra `company_name`
     - 401: muestra "Credenciales inválidas. Por favor, inténtalo de nuevo."
     - 423: muestra mensaje de cuenta bloqueada temporalmente
@@ -123,14 +123,14 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Spinner visible durante la solicitud
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-  - [ ] 7.3 Crear `src/components/Auth/RegisterForm.tsx`
+  - [x] 7.3 Crear `src/components/Auth/RegisterForm.tsx`
     - Campos: `email`, `password`, `companyName` con etiquetas ARIA
     - Validación cliente con `validateRegisterForm`; mostrar errores inline
     - Llamar a `registerUser()` de `api.ts`; en éxito, navegar a `/login` con mensaje de confirmación
     - Manejar 409 (email ya existe) y 422 (error de validación del backend)
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-  - [ ]* 7.4 Escribir tests unitarios para RegisterForm
+  - [x]* 7.4 Escribir tests unitarios para RegisterForm
     - Registro exitoso: redirige a `/login` con mensaje de confirmación
     - 409: muestra error en campo email indicando que el correo ya existe
     - 422: muestra mensaje específico devuelto por el backend
