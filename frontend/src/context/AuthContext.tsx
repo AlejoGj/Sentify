@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useReducer, type ReactNode } from 'react'
 import type { AuthState, AuthContextValue } from '@/types'
 import { isTokenExpired } from '@/utils/validators'
