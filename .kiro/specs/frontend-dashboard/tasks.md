@@ -137,18 +137,18 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Campos vacíos: no envía y muestra errores de validación
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 8. Checkpoint — Autenticación y capa HTTP completas
+- [x] 8. Checkpoint — Autenticación y capa HTTP completas
   - Asegurarse de que todos los tests de los pasos 3, 5 y 7 pasan. Consultar al usuario si hay dudas antes de continuar.
 
-- [ ] 9. Hooks de datos
-  - [ ] 9.1 Crear `src/hooks/usePolling.ts`
+- [x] 9. Hooks de datos
+  - [x] 9.1 Crear `src/hooks/usePolling.ts`
     - Parámetros: `fetchFn: () => Promise<T>`, `intervalMs: number`, `shouldStop: (result: T) => boolean`, `onError?: (err: unknown) => void`
     - Usar `setInterval` internamente; limpiar en el `useEffect` cleanup para evitar fugas de memoria
     - Reintentar hasta 3 veces con back-off exponencial (2 s, 4 s, 8 s) ante errores de red
     - Detener el polling cuando `shouldStop(result) === true`
     - _Requirements: 4.5, 4.7, 4.8_
 
-  - [ ]* 9.2 Escribir property test — Property 3: Polling cesa en estado terminal
+  - [x]* 9.2 Escribir property test — Property 3: Polling cesa en estado terminal
     - **Property 3: El polling cesa en cualquier estado terminal del lote**
     - Generar secuencias de estados `('pending' | 'processing' | 'completed' | 'error')[]` con al menos un estado terminal
     - Verificar que `shouldStop` retorna `true` para `'completed'` y `'error'`, y `false` para `'pending'` y `'processing'`
@@ -156,26 +156,26 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 4.7, 4.8**
 
-  - [ ] 9.3 Crear `src/hooks/useBatches.ts`
+  - [x] 9.3 Crear `src/hooks/useBatches.ts`
     - Encapsular `getBatches(page, pageSize)` con estado `{ data, loading, error, page, setPage }`
     - Recargar automáticamente al cambiar `page`
     - _Requirements: 5.1, 5.6_
 
-  - [ ] 9.4 Crear `src/hooks/useDashboard.ts`
+  - [x] 9.4 Crear `src/hooks/useDashboard.ts`
     - Parámetro: `batchId: string | null`
     - Llamar en paralelo a `getBatchSummary`, `getBatchKeywords` y `getBatchFeedbacks`
     - Exponer `{ summary, keywords, feedbacks, loading, error, filters, setFilters }`
     - Al cambiar `filters.sentimentFilter` o `filters.keywordFilter`, re-ejecutar el fetch de feedbacks
     - _Requirements: 6.1, 7.1, 8.1, 9.1_
 
-- [ ] 10. Componente EmptyState y tests de propiedad
-  - [ ] 10.1 Crear `src/components/Dashboard/EmptyState.tsx`
+- [x] 10. Componente EmptyState y tests de propiedad
+  - [x] 10.1 Crear `src/components/Dashboard/EmptyState.tsx`
     - Props: `message: string`, `cta?: React.ReactNode`
     - Renderizar siempre el `message` en un elemento con `role="status"`
     - Renderizar el `cta` únicamente si fue provisto como prop
     - _Requirements: 12.4_
 
-  - [ ]* 10.2 Escribir property test — Property 10: EmptyState renderiza message y CTA
+  - [x]* 10.2 Escribir property test — Property 10: EmptyState renderiza message y CTA
     - **Property 10: EmptyState renderiza siempre el mensaje y el CTA si se proporciona**
     - Generar `fc.string()` arbitrarios como `message` y verificar que el texto aparece en el DOM
     - Proveer un elemento React como `cta` y verificar que aparece en el DOM
@@ -183,8 +183,8 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 12.4**
 
-- [ ] 11. CSVUploader con drag & drop y polling
-  - [ ] 11.1 Crear `src/components/Upload/CSVUploader.tsx`
+- [x] 11. CSVUploader con drag & drop y polling
+  - [x] 11.1 Crear `src/components/Upload/CSVUploader.tsx`
     - Área de drag & drop con handlers `onDrop` y `onDragOver`; también `<input type="file" accept=".csv" />`
     - Validar con `validateFileBeforeUpload` antes de enviar; mostrar errores inline
     - Llamar a `uploadCSV(file)`, obtener `batch_id` y arrancar `usePolling`
@@ -195,7 +195,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Todos los elementos interactivos con atributos `aria-label` apropiados
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 13.1, 13.3_
 
-  - [ ]* 11.2 Escribir tests unitarios para CSVUploader
+  - [x]* 11.2 Escribir tests unitarios para CSVUploader
     - Archivo no-CSV: muestra error, no llama a `uploadCSV`
     - Archivo mayor a 10 MB: muestra error, no llama a `uploadCSV`
     - Upload exitoso: inicia polling, muestra estado "en progreso"
@@ -203,8 +203,8 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Estado `error`: muestra mensaje de fallo
     - _Requirements: 4.2, 4.3, 4.5, 4.7, 4.8_
 
-- [ ] 12. BatchHistory con paginación y Badge_Urgencia
-  - [ ] 12.1 Crear `src/components/Dashboard/BatchHistory.tsx`
+- [x] 12. BatchHistory con paginación y Badge_Urgencia
+  - [x] 12.1 Crear `src/components/Dashboard/BatchHistory.tsx`
     - Usar `useBatches` para obtener la lista paginada
     - Mostrar por fila: nombre de archivo, fecha de carga formateada, estado traducido al español, total/procesadas/error de filas
     - Si `urgent_count > 0`, renderizar Badge_Urgencia (span rojo con `role="status"` y `aria-label`)
@@ -213,7 +213,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Controles de paginación: botones Anterior y Siguiente con `aria-label`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 10.5, 13.1_
 
-  - [ ]* 12.2 Escribir property test — Property 8: Badge_Urgencia visible si y solo si urgent_count > 0
+  - [x]* 12.2 Escribir property test — Property 8: Badge_Urgencia visible si y solo si urgent_count > 0
     - **Property 8: El Badge_Urgencia es visible si y solo si urgent_count > 0**
     - Generar `BatchListItem` con `fc.nat()` como `urgent_count`
     - Si `urgent_count > 0`: verificar que el badge está presente en el DOM
@@ -221,7 +221,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 5.3, 10.5**
 
-  - [ ]* 12.3 Escribir tests unitarios para BatchHistory
+  - [x]* 12.3 Escribir tests unitarios para BatchHistory
     - Lista renderiza todos los campos requeridos por cada fila
     - Badge visible con `urgent_count > 0`; badge ausente con `urgent_count === 0`
     - EmptyState visible si la lista está vacía
@@ -229,33 +229,33 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Paginación: botón Siguiente incrementa página; botón Anterior la decrementa
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
-- [ ] 13. SummaryCards
-  - [ ] 13.1 Crear `src/components/Dashboard/SummaryCards.tsx`
+- [x] 13. SummaryCards
+  - [x] 13.1 Crear `src/components/Dashboard/SummaryCards.tsx`
     - Mostrar: total de feedbacks, porcentaje positivos, porcentaje neutros, porcentaje negativos, cantidad urgentes
     - Si `summary.total_feedbacks === 0`, renderizar `<EmptyState />`
     - Usar semántica correcta con `aria-label` descriptivos en cada tarjeta
     - _Requirements: 6.1, 6.3, 12.2_
 
-  - [ ]* 13.2 Escribir tests unitarios para SummaryCards
+  - [x]* 13.2 Escribir tests unitarios para SummaryCards
     - Todos los campos de `BatchSummary` visibles en el DOM
     - EmptyState renderizado cuando `total_feedbacks === 0`
     - _Requirements: 6.1, 6.3_
 
-- [ ] 14. Gráficos de sentimiento (Chart.js)
-  - [ ] 14.1 Crear `src/components/Charts/SentimentBarChart.tsx`
+- [x] 14. Gráficos de sentimiento (Chart.js)
+  - [x] 14.1 Crear `src/components/Charts/SentimentBarChart.tsx`
     - Usar `react-chartjs-2` con componente `<Bar>` y distribución absoluta de sentimientos
     - Colores: verde para positivo, amarillo para neutro, rojo para negativo — verificar contraste WCAG AA
     - Handler `onClick` del dataset mapea segmento seleccionado a `onSegmentClick(sentiment)`
     - `aria-label` descriptivo en el elemento `<canvas>`
     - _Requirements: 7.1, 7.4, 13.2_
 
-  - [ ] 14.2 Crear `src/components/Charts/SentimentPieChart.tsx`
+  - [x] 14.2 Crear `src/components/Charts/SentimentPieChart.tsx`
     - Usar `react-chartjs-2` con componente `<Pie>` y distribución porcentual
     - Tooltip con conteo exacto y porcentaje configurado vía `plugins.tooltip` de Chart.js
     - Handler `onClick` del segmento llama a `onSegmentClick`
     - _Requirements: 7.2, 7.3, 7.4_
 
-  - [ ]* 14.3 Escribir property test — Property 4: Filtro por sentimiento garantiza consistencia
+  - [x]* 14.3 Escribir property test — Property 4: Filtro por sentimiento garantiza consistencia
     - **Property 4: El filtro por sentimiento garantiza consistencia en la lista de feedbacks**
     - Generar arrays de `FeedbackItem[]` con sentimientos aleatorios usando `fc.array` y `fc.record`
     - Para cada `SentimentType` filtrado, verificar que todos los items resultantes tienen `sentiment === filtro`
@@ -263,30 +263,30 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 7.4, 9.3**
 
-  - [ ]* 14.4 Escribir property test — Property 5: Toggle de filtro restaura el estado original
+  - [x]* 14.4 Escribir property test — Property 5: Toggle de filtro restaura el estado original
     - **Property 5: El toggle de filtro restaura el estado original (round-trip)**
     - Generar un estado inicial con `sentimentFilter` activo y aplicar el mismo filtro; verificar que `sentimentFilter` vuelve a `null`
     - Igual para `keywordFilter`: activar y volver a activar la misma keyword debe limpiar el filtro
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 7.5, 8.4**
 
-- [ ] 15. Nube de palabras clave
-  - [ ] 15.1 Crear `src/components/Charts/KeywordCloud.tsx`
+- [x] 15. Nube de palabras clave
+  - [x] 15.1 Crear `src/components/Charts/KeywordCloud.tsx`
     - Usar `react-wordcloud` con las 20 `KeywordItem` más frecuentes pasadas como prop
     - Tamaño de fuente proporcional a `frequency` configurado vía `fontSizes` de react-wordcloud
     - Click en palabra llama a `onWordClick(word)` si no estaba seleccionada, o `onWordClick(null)` si ya lo estaba
     - `aria-label` en el contenedor del componente
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
-  - [ ]* 15.2 Escribir property test — Property 6: Filtro por keyword adjunta parámetro correcto
+  - [x]* 15.2 Escribir property test — Property 6: Filtro por keyword adjunta parámetro correcto
     - **Property 6: El filtro por keyword adjunta el parámetro correcto al endpoint**
     - Generar `fc.string({ minLength: 1 })` como palabra clave
     - Verificar que la URL construida por `getBatchFeedbacks` con ese keyword incluye exactamente `?keyword={palabra}`
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 8.3, 9.4**
 
-- [ ] 16. FeedbackList con filtros y paginación
-  - [ ] 16.1 Crear `src/components/Dashboard/FeedbackList.tsx`
+- [x] 16. FeedbackList con filtros y paginación
+  - [x] 16.1 Crear `src/components/Dashboard/FeedbackList.tsx`
     - Usar `getBatchFeedbacks(batchId, page, pageSize, sentimentFilter, keywordFilter)` de `api.ts`
     - Mostrar por ítem: texto original completo, badge de sentimiento con color diferenciado y contraste WCAG AA, score numérico, keywords asociadas
     - Paginación: mantener los filtros activos al navegar entre páginas
@@ -294,7 +294,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Mostrar skeleton de contenido mientras carga (estado `loading`)
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 12.2, 13.3_
 
-  - [ ]* 16.2 Escribir property test — Property 7: Renderizado de feedbacks incluye todos los campos
+  - [x]* 16.2 Escribir property test — Property 7: Renderizado de feedbacks incluye todos los campos
     - **Property 7: El renderizado de feedbacks incluye todos los campos requeridos**
     - Generar `FeedbackItem[]` con valores arbitrarios usando `fc.record`
     - Verificar que para cada item el DOM contiene: texto original, badge de sentimiento, score y keywords
@@ -302,7 +302,7 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 9.2, 10.3**
 
-  - [ ]* 16.3 Escribir tests unitarios para FeedbackList
+  - [x]* 16.3 Escribir tests unitarios para FeedbackList
     - Filtro sentimiento: solo feedbacks con ese sentimiento visibles en el DOM
     - Filtro keyword: llama al endpoint con el parámetro correcto
     - Paginación: mantiene el filtro activo al cambiar de página
@@ -310,8 +310,8 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Skeleton visible durante el estado de carga
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6_
 
-- [ ] 17. Panel de Triaje
-  - [ ] 17.1 Crear `src/components/Triage/TriagePanel.tsx`
+- [x] 17. Panel de Triaje
+  - [x] 17.1 Crear `src/components/Triage/TriagePanel.tsx`
     - Usar `getBatchTriage(batchId, page, 10)` para obtener feedbacks urgentes
     - Mostrar por ítem: texto original completo, score numérico, keywords asociadas
     - Ordenar por score ascendente (el backend ya devuelve el orden correcto)
@@ -319,38 +319,38 @@ Implementación incremental de la SPA React + TypeScript + Vite del Dashboard de
     - Si sin urgentes, renderizar `<EmptyState message="No se detectaron comentarios urgentes" />`
     - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
-  - [ ]* 17.2 Escribir tests unitarios para TriagePanel
+  - [x]* 17.2 Escribir tests unitarios para TriagePanel
     - Solo feedbacks con score menor a -0.7 visibles
     - EmptyState con mensaje correcto si no hay urgentes
     - Renderiza texto original, score y keywords de cada feedback
     - _Requirements: 10.2, 10.3, 10.4_
 
-- [ ] 18. Checkpoint — Componentes de datos completos
+- [x] 18. Checkpoint — Componentes de datos completos
   - Asegurarse de que todos los tests de los pasos 9 al 17 pasan. Consultar al usuario si hay dudas antes de continuar.
 
-- [ ] 19. Barra de navegación e integración del dashboard analítico
-  - [ ] 19.1 Crear `src/components/Navbar.tsx`
+- [x] 19. Barra de navegación e integración del dashboard analítico
+  - [x] 19.1 Crear `src/components/Navbar.tsx`
     - Mostrar `company_name` desde `useAuth()`
     - Links a `/dashboard`, `/upload`, Panel_Triaje con Badge_Urgencia del lote activo
     - Botón "Cerrar sesión" llama a `auth.logout()` y navega a `/login`
     - Navegación por teclado con `tabIndex` correcto en todos los elementos interactivos
     - _Requirements: 1.8, 11.2_
 
-  - [ ] 19.2 Crear `src/pages/DashboardPage.tsx` integrando todos los componentes analíticos
+  - [x] 19.2 Crear `src/pages/DashboardPage.tsx` integrando todos los componentes analíticos
     - Leer `batchId` activo desde query params (`?batch=...`) o desde el último lote del historial
     - Componer: `<BatchHistory>` + `<SummaryCards>` + `<SentimentBarChart>` + `<SentimentPieChart>` + `<KeywordCloud>` + `<FeedbackList>` + `<TriagePanel>`
     - Propagar `filters` desde `useDashboard` hacia gráficos y lista de feedbacks
     - Gestionar `onSegmentClick` y `onWordClick` para actualizar `filters`
     - _Requirements: 5.1, 6.1, 7.1, 8.1, 9.1, 10.1, 11.1_
 
-  - [ ]* 19.3 Escribir property test — Property 11: Indicador de carga durante operaciones asíncronas
+  - [x]* 19.3 Escribir property test — Property 11: Indicador de carga durante operaciones asíncronas
     - **Property 11: Las operaciones asíncronas muestran un indicador de carga**
     - Para cada componente que hace fetch, cuando `loading === true` verificar que existe un elemento con `role="status"` o `aria-busy="true"` en el DOM
     - Verificar que el indicador desaparece cuando `loading === false`
     - Usar `fc.assert` con `numRuns: 100`
     - **Validates: Requirements 13.3**
 
-  - [ ]* 19.4 Escribir tests unitarios para DashboardPage y Navbar
+  - [x]* 19.4 Escribir tests unitarios para DashboardPage y Navbar
     - Navbar muestra `company_name` y Badge_Urgencia correcto
     - Click en "Cerrar sesión": limpia localStorage y redirige a `/login`
     - Click en segmento de gráfico: actualiza `sentimentFilter` en los filtros
