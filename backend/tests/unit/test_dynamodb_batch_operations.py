@@ -311,6 +311,8 @@ class TestGetUserBatches:
         assert isinstance(item["error_rows"], int)
         assert "uploaded_at" in item
         assert "completed_at" in item
+        assert item["urgent_count"] == 0
+        assert isinstance(item["urgent_count"], int)
 
     def test_total_reflects_number_of_batches(self, dynamodb_provider):
         """total in the result equals the number of batches for the user."""
@@ -399,3 +401,20 @@ class TestGetUserBatches:
 
         result = dynamodb_provider.get_user_batches("user-012", page=1, page_size=10)
         assert result["total_pages"] == 1
+
+    def test_urgent_count_calculated_from_feedbacks(self, dynamodb_provider):
+        """urgent_count counts feedbacks with score strictly < -0.7."""
+        b_urgent = dynamodb_provider.create_batch("user-013", "urgentes.csv")
+        b_calm = dynamodb_provider.create_batch("user-013", "tranquilos.csv")
+
+        dynamodb_provider.store_feedback(b_urgent, "pesimo", "negativo", -0.95, ["pesimo"], "success")
+        dynamodb_provider.store_feedback(b_urgent, "horrible", "negativo", -0.71, ["horrible"], "success")
+        dynamodb_provider.store_feedback(b_urgent, "limite", "negativo", -0.70, ["limite"], "success")
+        dynamodb_provider.store_feedback(b_urgent, "genial", "positivo", 0.90, ["genial"], "success")
+        dynamodb_provider.store_feedback(b_calm, "neutral", "neutro", 0.0, [], "success")
+
+        result = dynamodb_provider.get_user_batches("user-013", page=1, page_size=10)
+        by_id = {it["id"]: it for it in result["items"]}
+
+        assert by_id[b_urgent]["urgent_count"] == 2
+        assert by_id[b_calm]["urgent_count"] == 0

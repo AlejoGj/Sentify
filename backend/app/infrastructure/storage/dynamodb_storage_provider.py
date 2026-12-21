@@ -29,6 +29,7 @@ PK_BATCH = "BATCH#{}"         # PK for feedback/keyword items: BATCH#{batch_id}
 SK_FEEDBACK = "FEEDBACK#{}"   # SK prefix for feedback items: FEEDBACK#{feedback_id}
 SK_KW = "KW#{}#FEEDBACK#{}"   # SK for keyword index items: KW#{word}#FEEDBACK#{feedback_id}
 SK_KW_PREFIX = "KW#"          # Prefix used in begins_with queries for keywords
+SK_FEEDBACK_PREFIX = "FEEDBACK#"  # Prefix used in begins_with queries for feedbacks
 SK_BATCH_PREFIX = "BATCH#"    # Prefix used in begins_with queries for batches
 
 # GSI1 — feedbacks sorted by analyzed_at within a batch
@@ -433,6 +434,32 @@ class DynamoDBStorageProvider(IStorageProvider):
             error_rows,
         )
 
+    def _count_urgent_feedbacks(self, batch_id: str) -> int:
+        """Count urgent feedbacks (score < -0.7) for a batch using the primary table."""
+        pk = PK_BATCH.format(batch_id)
+        query_kwargs = {
+            "KeyConditionExpression": (
+                Key("PK").eq(pk) & Key("SK").begins_with(SK_FEEDBACK_PREFIX)
+            ),
+            "ProjectionExpression": "score",
+        }
+        response = self._table.query(**query_kwargs)
+        all_feedbacks = response.get("Items", [])
+
+        while "LastEvaluatedKey" in response:
+            response = self._table.query(
+                **query_kwargs,
+                ExclusiveStartKey=response["LastEvaluatedKey"],
+            )
+            all_feedbacks.extend(response.get("Items", []))
+
+        return sum(
+            1
+            for f in all_feedbacks
+            if f.get("score") is not None
+            and float(self._decimal_to_python(f["score"])) < -0.7
+        )
+
     def get_user_batches(
         self, user_id: str, page: int, page_size: int = 10
     ) -> dict:
@@ -476,8 +503,16 @@ class DynamoDBStorageProvider(IStorageProvider):
         page_items = all_items[offset: offset + page_size]
 
         def _deserialize_batch(item: dict) -> dict:
+            batch_id = item.get("id")
+            if item.get("urgent_count") is not None:
+                urgent_count = self._decimal_to_python(item["urgent_count"])
+            elif batch_id:
+                urgent_count = self._count_urgent_feedbacks(batch_id)
+            else:
+                urgent_count = 0
+
             return {
-                "id": item.get("id"),
+                "id": batch_id,
                 "user_id": item.get("user_id"),
                 "filename": item.get("filename"),
                 "status": item.get("status"),
@@ -488,6 +523,7 @@ class DynamoDBStorageProvider(IStorageProvider):
                 "error_rows": self._decimal_to_python(item.get("error_rows", 0)),
                 "uploaded_at": item.get("uploaded_at"),
                 "completed_at": item.get("completed_at") or None,
+                "urgent_count": urgent_count,
             }
 
         return {
