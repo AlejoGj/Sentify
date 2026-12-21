@@ -330,6 +330,19 @@ class SQLiteStorageProvider(IStorageProvider):
             offset = (page - 1) * page_size
             batches = query.offset(offset).limit(page_size).all()
 
+            batch_ids = [b.id for b in batches]
+            urgent_counts: dict[str, int] = {}
+            if batch_ids:
+                rows = (
+                    session.query(Feedback.batch_id, func.count(Feedback.id))
+                    .filter(Feedback.batch_id.in_(batch_ids))
+                    .filter(Feedback.score.isnot(None))
+                    .filter(Feedback.score < -0.7)
+                    .group_by(Feedback.batch_id)
+                    .all()
+                )
+                urgent_counts = {batch_id: count for batch_id, count in rows}
+
             items = []
             for b in batches:
                 items.append({
@@ -341,6 +354,7 @@ class SQLiteStorageProvider(IStorageProvider):
                     "error_rows": b.error_rows,
                     "uploaded_at": b.uploaded_at.isoformat() if b.uploaded_at else None,
                     "completed_at": b.completed_at.isoformat() if b.completed_at else None,
+                    "urgent_count": urgent_counts.get(b.id, 0),
                 })
 
             total_pages = math.ceil(total / page_size) if page_size > 0 else 0

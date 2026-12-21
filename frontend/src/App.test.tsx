@@ -1,9 +1,10 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
 import { AuthProvider } from '@/context/AuthContext'
+import * as apiModule from '@/services/api'
 import type { AuthState } from '@/types'
 
 function createFakeJwt(exp: number): string {
@@ -19,6 +20,13 @@ describe('App Routing & NotFound', () => {
 
   beforeEach(() => {
     localStorage.clear()
+    vi.spyOn(apiModule, 'getBatches').mockResolvedValue({
+      items: [],
+      total: 0,
+      page: 1,
+      page_size: 10,
+      total_pages: 0,
+    })
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -36,6 +44,7 @@ describe('App Routing & NotFound', () => {
     container = null
     root = null
     localStorage.clear()
+    vi.restoreAllMocks()
   })
 
   function renderAtRoute(route: string, initialState?: AuthState) {

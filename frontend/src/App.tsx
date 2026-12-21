@@ -1,12 +1,22 @@
-import React from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { useAuth } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 import { NotFound } from '@/components/NotFound'
+import { Navbar } from '@/components/Navbar'
 import { LoginForm } from '@/components/Auth/LoginForm'
 import { RegisterForm } from '@/components/Auth/RegisterForm'
+import { CSVUploader } from '@/components/Upload/CSVUploader'
+import { DashboardPage } from '@/pages/DashboardPage'
 import './App.css'
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/login': 'Iniciar sesión | Sentify',
+  '/register': 'Crear cuenta | Sentify',
+  '/dashboard': 'Dashboard | Sentify',
+  '/upload': 'Cargar CSV | Sentify',
+}
 
 /**
  * Redirección condicional en la ruta raíz '/':
@@ -18,15 +28,25 @@ const RootRedirect: React.FC = () => {
   return <Navigate to={isAuthenticated() ? '/dashboard' : '/login'} replace />
 }
 
-// Placeholders temporales que serán reemplazados en las tareas 11 y 19
-const DashboardPlaceholder: React.FC = () => <main>Dashboard</main>
-const UploadPlaceholder: React.FC = () => <main>Cargar archivo CSV</main>
+const UploadPage: React.FC = () => (
+  <div className="min-h-dvh bg-slate-50">
+    <Navbar />
+    <CSVUploader />
+  </div>
+)
 
 /**
  * Definición de rutas de la aplicación.
  * Exportado por separado para facilitar pruebas con MemoryRouter.
  */
 export const AppRoutes: React.FC = () => {
+  const location = useLocation()
+
+  useEffect(() => {
+    document.title =
+      ROUTE_TITLES[location.pathname] ?? 'Página no encontrada | Sentify'
+  }, [location.pathname])
+
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
@@ -34,8 +54,8 @@ export const AppRoutes: React.FC = () => {
       <Route path="/register" element={<RegisterForm />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<DashboardPlaceholder />} />
-        <Route path="/upload" element={<UploadPlaceholder />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/upload" element={<UploadPage />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

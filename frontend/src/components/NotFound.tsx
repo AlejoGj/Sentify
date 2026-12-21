@@ -8,9 +8,8 @@ import { Link } from 'react-router-dom'
 export const NotFound: React.FC = () => {
   return (
     <main
-      role="main"
       aria-labelledby="not-found-title"
-      className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center"
+      className="flex min-h-[60dvh] flex-col items-center justify-center px-6 py-12 text-center"
     >
       <h1
         id="not-found-title"
