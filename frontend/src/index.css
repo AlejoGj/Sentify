@@ -1,7 +1,21 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@media (forced-colors: active) {
+  [aria-current="page"] {
+    border-bottom-color: Highlight;
   }
 }

@@ -1,5 +1,5 @@
-import React from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from '@/context/AuthContext'
 import { useAuth } from '@/hooks/useAuth'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
@@ -10,6 +10,13 @@ import { RegisterForm } from '@/components/Auth/RegisterForm'
 import { CSVUploader } from '@/components/Upload/CSVUploader'
 import { DashboardPage } from '@/pages/DashboardPage'
 import './App.css'
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/login': 'Iniciar sesión | Sentify',
+  '/register': 'Crear cuenta | Sentify',
+  '/dashboard': 'Dashboard | Sentify',
+  '/upload': 'Cargar CSV | Sentify',
+}
 
 /**
  * Redirección condicional en la ruta raíz '/':
@@ -22,7 +29,7 @@ const RootRedirect: React.FC = () => {
 }
 
 const UploadPage: React.FC = () => (
-  <div className="min-h-screen bg-slate-50">
+  <div className="min-h-dvh bg-slate-50">
     <Navbar />
     <CSVUploader />
   </div>
@@ -33,6 +40,13 @@ const UploadPage: React.FC = () => (
  * Exportado por separado para facilitar pruebas con MemoryRouter.
  */
 export const AppRoutes: React.FC = () => {
+  const location = useLocation()
+
+  useEffect(() => {
+    document.title =
+      ROUTE_TITLES[location.pathname] ?? 'Página no encontrada | Sentify'
+  }, [location.pathname])
+
   return (
     <Routes>
       <Route path="/" element={<RootRedirect />} />
